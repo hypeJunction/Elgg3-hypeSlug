@@ -21,12 +21,7 @@ class SlugService {
 	 */
 	protected $cache;
 
-	/**
-	 * Name.
-	 *
-	 * @return mixed
-	 */
-	public static function name() {
+	public static function name(): string {
 		return 'posts.slug';
 	}
 
