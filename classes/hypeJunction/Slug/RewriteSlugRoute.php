@@ -25,12 +25,12 @@ class RewriteSlugRoute {
 
 		$value = $event->getValue();
 
-		$identifier = elgg_extract('identifier', $value);
+		$identifier = \elgg_extract('identifier', $value);
 		if (!$identifier) {
 			return null;
 		}
 
-		$segments = elgg_extract('segments', $value);
+		$segments = \elgg_extract('segments', $value);
 
 		$slug = "/$identifier";
 		if ($segments) {
@@ -41,8 +41,8 @@ class RewriteSlugRoute {
 		$url = $cache->load($cache_key);
 
 		if (!$url) {
-			$entities = elgg_call(ELGG_IGNORE_ACCESS, function() use ($slug) {
-				return elgg_get_entities([
+			$entities = \elgg_call(ELGG_IGNORE_ACCESS, function() use ($slug) {
+				return \elgg_get_entities([
 					'metadata_name_value_pairs' => [
 						[
 							'name' => 'slug',
@@ -64,7 +64,7 @@ class RewriteSlugRoute {
 		}
 
 		if ($url) {
-			$url = substr($url, strlen(elgg_get_site_url()) - 1);
+			$url = substr($url, strlen(\elgg_get_site_url()) - 1);
 			$url = trim($url, '/');
 
 			$segments = explode('/', $url);

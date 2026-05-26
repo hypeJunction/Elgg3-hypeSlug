@@ -55,7 +55,7 @@ class SetSlugRouteTest extends IntegrationTestCase {
 		$uniqueSlug = '/my-blog-post-' . $entity->guid;
 		$this->service->setSlug($entity, $uniqueSlug);
 
-		_elgg_services()->entityCache->delete($entity->guid);
+		\_elgg_services()->entityCache->delete($entity->guid);
 		$freshEntity = get_entity((int) $entity->guid);
 
 		$hook = $this->makeHook($freshEntity);
@@ -63,7 +63,7 @@ class SetSlugRouteTest extends IntegrationTestCase {
 
 		$this->assertNotNull($result);
 		$this->assertIsString($result);
-		$normalizedSlug = elgg_get_friendly_title(trim($uniqueSlug, '/'));
+		$normalizedSlug = \elgg_get_friendly_title(trim($uniqueSlug, '/'));
 		$this->assertStringContainsString($normalizedSlug, $result);
 	}
 
@@ -82,7 +82,7 @@ class SetSlugRouteTest extends IntegrationTestCase {
 		$entity = $this->createObject(['subtype' => 'test_slug_obj']);
 		$this->service->setSlug($entity, '/absolute-check-' . $entity->guid);
 
-		_elgg_services()->entityCache->delete($entity->guid);
+		\_elgg_services()->entityCache->delete($entity->guid);
 		$freshEntity = get_entity((int) $entity->guid);
 
 		$hook = $this->makeHook($freshEntity);
@@ -97,11 +97,11 @@ class SetSlugRouteTest extends IntegrationTestCase {
 		$uniqueSlug = '/hook-wired-' . $entity->guid;
 		$this->service->setSlug($entity, $uniqueSlug);
 
-		_elgg_services()->entityCache->delete($entity->guid);
+		\_elgg_services()->entityCache->delete($entity->guid);
 		$freshEntity = get_entity((int) $entity->guid);
 
 		$url = $freshEntity->getURL();
-		$normalizedSlug = elgg_get_friendly_title(trim($uniqueSlug, '/'));
+		$normalizedSlug = \elgg_get_friendly_title(trim($uniqueSlug, '/'));
 		$this->assertStringContainsString($normalizedSlug, $url);
 	}
 }

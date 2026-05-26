@@ -93,7 +93,7 @@ class SlugServiceTest extends IntegrationTestCase {
 		$this->service->setSlug($entity, $uniqueSlug);
 
 		// Patch slug_target to a real URL (entity->getURL() is empty for bare test objects)
-		$realTarget = elgg_get_site_url() . 'register';
+		$realTarget = \elgg_get_site_url() . 'register';
 		$entity->slug_target = $realTarget;
 		$normalizedSlug = $entity->slug; // already normalized by setSlug
 		$cache = elgg()->{'posts.slug.cache'};
@@ -194,7 +194,7 @@ class SlugServiceTest extends IntegrationTestCase {
 
 		// Supply a real slug_target: getURL() is empty for bare test objects, so
 		// rebuildCache would cache an empty string without this.
-		$entity->slug_target = elgg_get_site_url() . 'register';
+		$entity->slug_target = \elgg_get_site_url() . 'register';
 
 		$normalizedSlug = $entity->slug; // normalized slug stored by setSlug
 		$cache = elgg()->{'posts.slug.cache'};

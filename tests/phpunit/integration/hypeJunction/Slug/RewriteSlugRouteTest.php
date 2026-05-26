@@ -62,11 +62,11 @@ class RewriteSlugRouteTest extends IntegrationTestCase {
 
 		$uniqueSlug = 'rewrite-test-' . $entity->guid;
 		$entity->slug = '/' . $uniqueSlug;
-		$entity->slug_target = elgg_get_site_url() . 'register';
+		$entity->slug_target = \elgg_get_site_url() . 'register';
 		$entity->save();
 
 		$cache = elgg()->{'posts.slug.cache'};
-		$cache->save(sha1('/' . $uniqueSlug), elgg_get_site_url() . 'register', '+1 year');
+		$cache->save(sha1('/' . $uniqueSlug), \elgg_get_site_url() . 'register', '+1 year');
 
 		$hook = $this->makeHook($uniqueSlug);
 		$result = ($this->handler)($hook);
@@ -81,7 +81,7 @@ class RewriteSlugRouteTest extends IntegrationTestCase {
 
 		$uniqueSlug = 'db-lookup-' . $entity->guid;
 		$entity->slug = '/' . $uniqueSlug;
-		$entity->slug_target = elgg_get_site_url() . 'register';
+		$entity->slug_target = \elgg_get_site_url() . 'register';
 		$entity->save();
 
 		$cache = elgg()->{'posts.slug.cache'};
@@ -99,11 +99,11 @@ class RewriteSlugRouteTest extends IntegrationTestCase {
 
 		$uniqueBase = 'seg-test-' . $entity->guid;
 		$entity->slug = '/' . $uniqueBase . '/detail';
-		$entity->slug_target = elgg_get_site_url() . 'register';
+		$entity->slug_target = \elgg_get_site_url() . 'register';
 		$entity->save();
 
 		$cache = elgg()->{'posts.slug.cache'};
-		$cache->save(sha1('/' . $uniqueBase . '/detail'), elgg_get_site_url() . 'register', '+1 year');
+		$cache->save(sha1('/' . $uniqueBase . '/detail'), \elgg_get_site_url() . 'register', '+1 year');
 
 		$hook = $this->makeHook($uniqueBase, ['detail']);
 		$result = ($this->handler)($hook);
@@ -116,12 +116,12 @@ class RewriteSlugRouteTest extends IntegrationTestCase {
 		$entity = $this->createObject(['subtype' => 'test_slug_obj']);
 		$uniqueSlug = 'hook-fire-test-' . $entity->guid;
 		$entity->slug = '/' . $uniqueSlug;
-		$entity->slug_target = elgg_get_site_url() . 'register';
+		$entity->slug_target = \elgg_get_site_url() . 'register';
 		$entity->save();
 		$cache = elgg()->{'posts.slug.cache'};
-		$cache->save(sha1('/' . $uniqueSlug), elgg_get_site_url() . 'register', '+1 year');
+		$cache->save(sha1('/' . $uniqueSlug), \elgg_get_site_url() . 'register', '+1 year');
 
-		$rewritten = elgg_trigger_event_results('route:rewrite', 'all', [], [
+		$rewritten = \elgg_trigger_event_results('route:rewrite', 'all', [], [
 			'identifier' => $uniqueSlug,
 			'segments'   => [],
 		]);
