@@ -55,7 +55,7 @@ class SlugService {
 			return;
 		}
 
-		$slug = elgg_get_friendly_title($slug);
+		$slug = \elgg_get_friendly_title($slug);
 		$slug = '/' . trim($slug, '/');
 
 		if (!$this->isAvailableSlug($entity, $slug)) {
@@ -90,7 +90,7 @@ class SlugService {
 	 * @return string
 	 */
 	public function generateSlug(ElggEntity $entity) {
-		$title = elgg_get_friendly_title($entity->title);
+		$title = \elgg_get_friendly_title($entity->title);
 
 		return "/{$title}-{$entity->guid}";
 	}
@@ -106,7 +106,7 @@ class SlugService {
 	public function isAvailableSlug(ElggEntity $entity, $slug) {
 		$flags = ELGG_IGNORE_ACCESS | ELGG_SHOW_DISABLED_ENTITIES;
 		$handler = function () use ($slug, $entity) {
-			$count = elgg_get_entities([
+			$count = \elgg_get_entities([
 				'metadata_name_value_pairs' => [
 					[
 						'name' => 'slug',
@@ -123,7 +123,7 @@ class SlugService {
 			return !$count;
 		};
 
-		return elgg_call($flags, $handler);
+		return \elgg_call($flags, $handler);
 	}
 
 	/**
@@ -141,8 +141,8 @@ class SlugService {
 	 */
 	public function rebuildCache() {
 
-		elgg_call(ELGG_IGNORE_ACCESS | ELGG_SHOW_DISABLED_ENTITIES, function () {
-			$entities = elgg_get_entities([
+		\elgg_call(ELGG_IGNORE_ACCESS | ELGG_SHOW_DISABLED_ENTITIES, function () {
+			$entities = \elgg_get_entities([
 				'metadata_names' => 'slug',
 				'limit' => 0,
 				'batch' => true,

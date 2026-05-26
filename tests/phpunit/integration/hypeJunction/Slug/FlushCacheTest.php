@@ -46,15 +46,15 @@ class FlushCacheTest extends IntegrationTestCase {
 
 		// Seed slug directly so rebuildCache can find it.
 		$entity->slug = $uniqueSlug;
-		$entity->slug_target = elgg_get_site_url() . 'register';
+		$entity->slug_target = \elgg_get_site_url() . 'register';
 		$entity->save();
 
 		$cache = elgg()->{'posts.slug.cache'};
-		$cache->save(sha1($uniqueSlug), elgg_get_site_url() . 'register', '+1 year');
+		$cache->save(sha1($uniqueSlug), \elgg_get_site_url() . 'register', '+1 year');
 		$this->assertNotEmpty($cache->load(sha1($uniqueSlug)));
 
 		// Trigger the event — FlushCache::__invoke fires, clearing and rebuilding.
-		elgg_trigger_after_event('cache:flush', 'system');
+		\elgg_trigger_after_event('cache:flush', 'system');
 
 		// After rebuildCache, the entity's slug is re-indexed in cache.
 		$this->assertNotEmpty($cache->load(sha1($uniqueSlug)));
