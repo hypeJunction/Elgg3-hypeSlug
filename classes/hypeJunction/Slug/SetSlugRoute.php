@@ -24,7 +24,7 @@ class SetSlugRoute {
 		}
 
 		if ($entity->slug) {
-			return elgg_normalize_url($entity->slug);
+			return \elgg_normalize_url($entity->slug);
 		}
 	}
 }
