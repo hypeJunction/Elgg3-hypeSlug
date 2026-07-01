@@ -1,40 +1,41 @@
 {
-    "name": "hypejunction/hypeslug",
-    "type": "elgg-plugin",
-    "description": "Slugs for Elgg posts",
-    "homepage": "https://github.com/hypeJunction/Elgg3-hypeSlug",
-    "keywords": [
-        "elgg",
-        "plugin",
-        "slug"
-    ],
-    "license": "GPL-2.0-or-later",
-    "authors": [
-        {
-            "name": "Ismayil Khayredinov",
-            "email": "ismayil.khayredinov@gmail.com"
-        }
-    ],
-    "extra": {
-        "installer-name": "hypeslug",
-        "elgg-plugin": {
-            "id": "hypeslug"
-        }
-    },
-    "require": {
-        "php": ">=8.3",
-        "ext-intl": "*",
-        "elgg/elgg": "~7.0.0",
-        "composer/installers": "^2.0"
-    },
-    "config": {
-        "allow-plugins": {
-            "composer/installers": true
-        }
-    },
-    "autoload": {
-        "psr-0": {
-            "": "classes/"
-        }
+  "name": "hypejunction/hypeslug",
+  "type": "elgg-plugin",
+  "description": "Slugs for Elgg posts",
+  "homepage": "https://github.com/hypeJunction/Elgg3-hypeSlug",
+  "keywords": [
+    "elgg",
+    "plugin",
+    "slug"
+  ],
+  "license": "GPL-2.0-or-later",
+  "authors": [
+    {
+      "name": "Ismayil Khayredinov",
+      "email": "ismayil.khayredinov@gmail.com"
     }
+  ],
+  "extra": {
+    "installer-name": "hypeslug",
+    "elgg-plugin": {
+      "id": "hypeslug"
+    }
+  },
+  "require": {
+    "php": ">=8.3",
+    "ext-intl": "*",
+    "elgg/elgg": "~7.0.0",
+    "composer/installers": "^2.0"
+  },
+  "config": {
+    "allow-plugins": {
+      "composer/installers": true
+    }
+  },
+  "autoload": {
+    "psr-4": {
+      "hypeJunction\\\\Slug\\\\": "classes/hypeJunction/Slug/"
+    }
+  },
+  "version": "1.1.7"
 }
